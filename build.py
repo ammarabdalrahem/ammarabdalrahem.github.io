@@ -17,6 +17,7 @@ import os
 import re
 import runpy
 import shutil
+import sys
 from html.parser import HTMLParser
 from xml.sax.saxutils import escape as xml_escape
 import json
@@ -102,9 +103,62 @@ NL = "\n"
 
 
 # --------------------------------------------------------------------------- reading content
+# Markdown converter, bundled in vendor/ so nothing needs to be installed (licence: vendor/markdown-LICENSE.md)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor"))
+import markdown as _markdown  # noqa: E402
+
+# Markdown features used (full names, so they load from vendor/ without being installed)
+MD_EXTENSIONS = ["markdown.extensions." + x for x in
+                 ("abbr", "attr_list", "def_list", "fenced_code", "footnotes", "md_in_html", "tables",
+                  "nl2br", "sane_lists")]
+FIG_RE = re.compile(r'<p>(<img [^>]*?title="([^"]*)"[^>]*?/?>)</p>')
+
+
+def _figure(m):
+    img = re.sub(r' title="[^"]*"', "", m.group(1))
+    return "<figure>" + img + "<figcaption>" + m.group(2) + "</figcaption></figure>"
+
+
+def md_to_html(text, style=""):
+    """Turns a Markdown page into HTML, with a few small rules for this website:
+    - the first paragraph after the page title (# Title) is the bigger intro line;
+    - a picture with a caption, ![description](picture.jpg "Caption"), becomes a figure;
+    - list lines written "DATE :: text" become a CV list (dates on the left);
+    - style: items -> each "## heading" becomes a block, and the first line under it is shown in grey."""
+    html = _markdown.markdown(text, extensions=MD_EXTENSIONS, output_format="html")
+    html = re.sub(r"(<h1>.*?</h1>\s*)<p>", r'\1<p class="lead">', html, count=1, flags=re.S)
+    html = FIG_RE.sub(_figure, html)
+    html = re.sub(r"<li>((?:(?!</?li>).)*?) :: ((?:(?!</?li>).)*?)</li>",
+                  r'<li><span class="d">\1</span><p>\2</p></li>', html, flags=re.S)
+    html = re.sub(r'<ul>(\s*<li><span class="d">)', r'<ul class="cv">\1', html)
+    if style == "items":
+        parts = re.split(r"(?=<h2>)", html)
+        out = [parts[0]]
+        for part in parts[1:]:
+            part = part.replace("<h2>", '<h2 class="h3">', 1)
+            part = re.sub(r"(</h2>\s*)<p>", r'\1<p class="meta">', part, count=1)
+            out.append(f'<div class="item">\n{part.strip()}\n</div>\n')
+        html = "".join(out)
+    return html
+
+
 def read_page(path):
-    """A content file = a comment with 'key: value' lines, then HTML."""
+    """A content file = a comment with 'key: value' lines, then HTML.
+    Or a Markdown file (.md): a header between --- lines, then Markdown text."""
     text = open(path, encoding="utf-8").read()
+    if path.endswith(".md"):
+        meta = {}
+        m = re.match(r"\s*---\s*\n(.*?)\n---\s*\n", text, re.S)
+        if m:
+            for line in m.group(1).splitlines():
+                if ":" in line and not line.lstrip().startswith("#"):
+                    k, v = line.split(":", 1)
+                    k, v = k.strip(), v.strip()
+                    meta[k] = v
+                    if k in ("title", "description", "summary", "tags"):
+                        meta[k + "_en"] = v
+            text = text[m.end():]
+        return meta, md_to_html(text, meta.get("style", ""))
     meta = {}
     m = re.match(r"\s*<!--(.*?)-->", text, re.S)
     if m:
@@ -594,11 +648,20 @@ def build():
         shutil.copy(os.path.join(ROOT, "CNAME"), OUT)
 
     content_dir = os.path.join(ROOT, "content")
-    files = sorted(f for f in os.listdir(content_dir) if f.endswith(".html") and not f.startswith("_"))
+    # Page files: .md (Markdown) or .html. The web page gets the same name, ending in .html
+    sources = {}
+    for name in sorted(os.listdir(content_dir)):
+        if name.startswith("_") or not name.endswith((".md", ".html")):
+            continue
+        out_name = name.rsplit(".", 1)[0] + ".html"
+        if out_name in sources:
+            sys.exit(f"Two files make the same page: {sources[out_name]} and {name}. Keep only one.")
+        sources[out_name] = name
+    files = sorted(sources)
     posts = []
     for f in files:
         if f.startswith("blog-"):
-            meta, body = read_page(os.path.join(content_dir, f))
+            meta, body = read_page(os.path.join(content_dir, sources[f]))
             posts.append({"file": f, "meta": meta, "body": body})
     posts.sort(key=lambda p: p["meta"].get("date", ""), reverse=True)
 
@@ -608,7 +671,7 @@ def build():
     yt = next((link for icon, _, link in S["PROFILES"] if icon == "youtube" and link), "")
 
     for f in files:
-        meta, body = read_page(os.path.join(content_dir, f))
+        meta, body = read_page(os.path.join(content_dir, sources[f]))
         is_post = f.startswith("blog-")
         only_en = is_post and 'lang="fr"' not in body
         for k, v in {"{{NAME}}": NAME, "{{EMAIL}}": S["EMAIL"], "{{HOST}}": S["HOST"]}.items():

@@ -1,26 +1,26 @@
-<!--
-title_en: About me
-note: the home page uses HOME_TITLE and SITE_DESCRIPTION from settings.py
--->
+---
+title: About me
+# The home page uses HOME_TITLE and SITE_DESCRIPTION from settings.py
+---
 
-<h1>About me</h1>
+# About me
 
-<div>
-<p class="lead">Evolutionary biologist studying how plant pathogens evolve, spread and interact with the microbes around them.</p>
+Evolutionary biologist studying how plant pathogens evolve, spread and interact with the microbes around them.
 
+<!-- The Field → Lab → Code figure. To change a photo, replace assets/img/flow-field.jpg, flow-lab.jpg or flow-code.jpg. -->
 <figure class="flow-fig">
 <svg class="flow" viewBox="0 0 680 358" role="img" aria-labelledby="flow-t-en flow-d-en">
 <title id="flow-t-en">From the field to the lab to the code, and back</title><desc id="flow-d-en">I collect samples in the field, extract DNA and sequence it in the lab, then analyse the data with code. The results guide the next sampling.</desc>
 <text class="t" x="95" y="26" text-anchor="middle">Fieldwork</text>
-<clipPath id="flow-clip-en-field"><circle cx="95" cy="172" r="87"/></clippath><image href="assets/img/flow-field.jpg" x="8" y="85" width="174" height="174" preserveAspectRatio="xMidYMid slice" clip-path="url(#flow-clip-en-field)"/>
+<clipPath id="flow-clip-en-field"><circle cx="95" cy="172" r="87"/></clipPath><image href="assets/img/flow-field.jpg" x="8" y="85" width="174" height="174" preserveAspectRatio="xMidYMid slice" clip-path="url(#flow-clip-en-field)"/>
 <circle class="ring" cx="95" cy="172" r="89.5"/>
 <circle class="edge" cx="95" cy="172" r="93"/>
 <text class="t" x="340" y="26" text-anchor="middle">Extract &amp; Sequence</text>
-<clipPath id="flow-clip-en-lab"><circle cx="340" cy="172" r="87"/></clippath><image href="assets/img/flow-lab.jpg" x="253" y="85" width="174" height="174" preserveAspectRatio="xMidYMid slice" clip-path="url(#flow-clip-en-lab)"/>
+<clipPath id="flow-clip-en-lab"><circle cx="340" cy="172" r="87"/></clipPath><image href="assets/img/flow-lab.jpg" x="253" y="85" width="174" height="174" preserveAspectRatio="xMidYMid slice" clip-path="url(#flow-clip-en-lab)"/>
 <circle class="ring" cx="340" cy="172" r="89.5"/>
 <circle class="edge" cx="340" cy="172" r="93"/>
 <text class="t" x="585" y="26" text-anchor="middle">Bioinformatics</text>
-<clipPath id="flow-clip-en-code"><circle cx="585" cy="172" r="87"/></clippath><image href="assets/img/flow-code.jpg" x="498" y="85" width="174" height="174" preserveAspectRatio="xMidYMid slice" clip-path="url(#flow-clip-en-code)"/>
+<clipPath id="flow-clip-en-code"><circle cx="585" cy="172" r="87"/></clipPath><image href="assets/img/flow-code.jpg" x="498" y="85" width="174" height="174" preserveAspectRatio="xMidYMid slice" clip-path="url(#flow-clip-en-code)"/>
 <circle class="ring" cx="585" cy="172" r="89.5"/>
 <circle class="edge" cx="585" cy="172" r="93"/>
 <path class="link" d="M160.6,93.9 C161.3,93.1 163.3,90.9 164.8,89.5 C166.2,88.1 167.6,86.8 169.0,85.6 C170.4,84.3 171.8,83.1 173.2,82.0 C174.6,80.8 176.0,79.8 177.4,78.7 C178.8,77.6 180.1,76.6 181.5,75.6 C182.8,74.6 184.1,73.6 185.4,72.7 C186.7,71.7 187.9,70.8 189.2,69.8 C190.5,68.9 191.7,68.0 193.0,67.2 C194.3,66.3 195.5,65.5 196.8,64.8 C198.1,64.0 199.4,63.3 200.8,62.7 C202.1,62.0 203.5,61.5 204.8,61.0 C206.2,60.6 207.6,60.2 209.0,60.0 C210.4,59.7 211.9,59.6 213.3,59.6 C214.7,59.5 216.1,59.6 217.5,59.8 C218.9,59.9 220.3,60.2 221.7,60.6 C223.0,60.9 224.4,61.3 225.7,61.8 C227.0,62.3 228.3,62.8 229.6,63.4 C230.9,63.9 232.2,64.5 233.4,65.1 C234.7,65.7 236.0,66.3 237.3,67.0 C238.6,67.6 239.9,68.2 241.2,68.9 C242.5,69.5 243.8,70.2 245.2,70.9 C246.6,71.6 248.0,72.3 249.4,73.1 C250.8,73.8 252.2,74.6 253.6,75.5 C255.0,76.4 256.5,77.3 257.9,78.3 C259.4,79.3 260.8,80.3 262.2,81.5 C263.6,82.6 265.0,83.9 266.4,85.2 C267.8,86.5 269.1,87.8 270.5,89.3 C271.8,90.7 273.8,93.1 274.4,93.9"/><path class="link" d="M270.9,81.3 Q273.5,87.0 274.4,93.9 Q268.3,93.2 263.3,91.0"/>
@@ -32,13 +32,12 @@ note: the home page uses HOME_TITLE and SITE_DESCRIPTION from settings.py
 </svg>
 </figure>
 
-<p>I am a <b>postdoctoral researcher</b> at the Plant Health Institute of Montpellier (PHIM), with the French National Research Institute for Sustainable Development (IRD). My work uses <b>metagenomics</b> and <b>Oxford Nanopore long-read sequencing</b> to detect and study fungal and bacterial <b>diseases of rice</b> directly from field samples.</p>
+I am a **postdoctoral researcher** at the Plant Health Institute of Montpellier (PHIM), with the French National Research Institute for Sustainable Development (IRD). My work uses **metagenomics** and **Oxford Nanopore long-read sequencing** to detect and study fungal and bacterial **diseases of rice** directly from field samples.
 
-<p>I did my <b>PhD in Forest and Plant Biology</b> at the Université de Lorraine (INRAE, Nancy), on the evolution of reproductive modes in the poplar rust fungus, <i>Melampsora larici-populina</i>: how sexual and asexual lineages live side by side, and what <b>partial clonality</b> means for population genetics. Before that, I studied bioinformatics and plant genomics at CIHEAM Zaragoza (Spain), and biotechnology at Cairo University (Egypt).</p>
+I did my **PhD in Forest and Plant Biology** at the Université de Lorraine (INRAE, Nancy), on the evolution of reproductive modes in the poplar rust fungus, *Melampsora larici-populina*: how sexual and asexual lineages live side by side, and what **partial clonality** means for population genetics. Before that, I studied bioinformatics and plant genomics at CIHEAM Zaragoza (Spain), and biotechnology at Cairo University (Egypt).
 
-<p>My expertise covers <b>population genetics</b>, <b>comparative genomics</b>, <b>transcriptomics</b>, <b>metagenomics</b> and <b>fungal taxonomy</b>. In the long term, I want to build a framework that can <b>predict the emergence of plant disease epidemics</b>, by combining population genomics, landscape ecology and the microbes that live with the host.</p>
+My expertise covers **population genetics**, **comparative genomics**, **transcriptomics**, **metagenomics** and **fungal taxonomy**. In the long term, I want to build a framework that can **predict the emergence of plant disease epidemics**, by combining population genomics, landscape ecology and the microbes that live with the host.
 
-<p>More about my work is in the <a href="research.html">research</a> and <a href="publications.html">publications</a> sections. For questions or collaborations, feel free to <a href="contact.html">send me a note</a>.</p>
-</div>
+More about my work is in the [research](research.html) and [publications](publications.html) sections. For questions or collaborations, feel free to [send me a note](contact.html).
 
 <!-- LATEST_NEWS: your newest papers and blog posts appear here automatically -->
