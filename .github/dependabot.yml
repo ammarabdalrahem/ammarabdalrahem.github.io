@@ -1,0 +1,8 @@
+# Once a month, Dependabot checks if the GitHub tools used by the workflows have updates
+# and opens a "pull request" you can accept with one click.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"

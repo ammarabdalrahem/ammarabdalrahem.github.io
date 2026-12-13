@@ -1,0 +1,7 @@
+_site/
+__pycache__/
+*.pyc
+.DS_Store
+Ammar_Abdalrahem_CV_2026.docx
+profile_new.jpg
+_old_version/
