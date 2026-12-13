@@ -94,7 +94,7 @@ GOATCOUNTER = ""
 
 # Google Search Console / Bing: if they ask you to add a <meta> tag, paste only the
 # "content" value here.
-GOOGLE_SITE_VERIFICATION = ""
+GOOGLE_SITE_VERIFICATION = "BRd1hDXJidPDnJ1JIpjFkXijiSX90Ilm_X2h7GMep_E"
 BING_SITE_VERIFICATION = ""
 
 # Legal notice (required for websites in France): who hosts the site
