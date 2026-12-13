@@ -418,6 +418,7 @@ def render(lang, rel, title, description, body, *, sub=0, main_class="", og_type
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 {NL.join(head)}
+<link rel="icon" href="{P}assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="{P}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{P}assets/img/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="{esc(NAME)} — Blog" href="{feed}">
@@ -631,6 +632,8 @@ def build():
         shutil.rmtree(OUT)
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     open(os.path.join(OUT, ".nojekyll"), "w").close()
+    # Browsers also look for /favicon.ico at the root of the site
+    shutil.copy(os.path.join(ROOT, "assets", "img", "favicon.ico"), os.path.join(OUT, "favicon.ico"))
     if os.path.exists(os.path.join(ROOT, "CNAME")):
         shutil.copy(os.path.join(ROOT, "CNAME"), OUT)
 
