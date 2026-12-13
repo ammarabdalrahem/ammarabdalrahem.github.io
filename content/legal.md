@@ -23,8 +23,6 @@ This website does not use cookies and does not collect personal data. Fonts and 
 
 Your choice of light or dark mode is saved only in your own browser, so the site can remember it.
 
-The "Translate" button opens the page in Google Translate. Google only receives the page address, and only if you click a language.
-
 {{ANALYTICS_EN}}
 
 {{FORM_EN}}

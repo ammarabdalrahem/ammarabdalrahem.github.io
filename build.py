@@ -405,18 +405,6 @@ def render(lang, rel, title, description, body, *, sub=0, main_class="", og_type
              f'<a href="https://wa.me/?text={page_q}" target="_blank" rel="noopener" aria-label="WhatsApp">{ICON["whatsapp"]}</a>'
              f'<a href="mailto:?body={page_q}" aria-label="Email">{ICON["email"]}</a></div>')
 
-    targets = [("fr", "Français"), ("ar", "العربية"), ("es", "Español"), ("de", "Deutsch"),
-               ("it", "Italiano"), ("pt", "Português"), ("zh-CN", "中文")]
-    others = "".join(f'<a href="https://translate.google.com/translate?sl=en&amp;tl={c}&amp;u={page_q}" target="_blank" rel="noopener" lang="{c}">{n}</a>'
-                     for c, n in targets if c not in LANGS)
-    lang_part = ""
-    if BILINGUAL:
-        lang_part = (f'<div class="h">{W["language"]}</div>'
-                     f'<a href="{alt_rel if lang == "fr" else "#"}" data-lang="en">English</a>'
-                     f'<a href="{alt_rel if lang == "en" else "#"}" data-lang="fr">Français</a>')
-    tools = (f'<div class="tools"><button type="button" aria-expanded="false" hidden>{W["tools"]}</button><div class="panel">'
-             f'{lang_part}<div class="h">{W["translate_h"]}</div>{others}</div></div>')
-
     lang_div = f'<div class="lang">{lang_links}</div>' if lang_links else ""
     ld_html = jsonld(ld) if ld else ""
     feed = f'{P}{"fr/" if lang == "fr" else ""}feed.xml'
@@ -465,7 +453,6 @@ def render(lang, rel, title, description, body, *, sub=0, main_class="", og_type
 <footer class="foot">
 <p>© {dt.date.today().year} {esc(NAME)} · <a href="{L}legal.html">{W["legal"]}</a> · <a href="{feed}">{W["posts_feed"]}</a></p>
 </footer>
-{tools}
 <script src="{P}assets/js/site.js" defer></script>
 </body>
 </html>

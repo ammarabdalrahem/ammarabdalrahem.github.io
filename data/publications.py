@@ -5,14 +5,14 @@
 #  of the list, and change the values. Leave a value as "" if you don't have it.
 #
 #  Each paper gets its own page on the site (good for Google Scholar),
-#  and appears automatically on the Publications page, in both languages.
+#  and appears automatically on the Publications page and in "Latest news".
 #
 #  type:     "article", "preprint" or "chapter"
 #  authors:  "Family name, Initials" — your own name is put in bold automatically
 #  date:     "YYYY-MM-DD" if you know it, otherwise "YYYY"
 #  pdf:      if you are allowed to share the PDF, put it in assets/papers/
 #            and write e.g. "assets/papers/2026-mitogenomes.pdf"
-#  summary:  2–3 plain-language sentences (optional, but very good for search engines)
+#  summary_en:  2–3 plain-language sentences (optional, but very good for search engines)
 # =============================================================================
 
 PUBLICATIONS = [
