@@ -17,6 +17,26 @@
 
 PUBLICATIONS = [
 
+        dict(
+        slug="2025-asexual-lineages-coexistence",
+        type="article",
+        title="Long-lasting coexistence of multiple asexual lineages alongside their sexual counterparts "
+              "in a fungal plant pathogen",
+        authors=["Abdalrahem, A.", "Andrieux, A.", "Becheler, R.", "Duplessis, S.", "Frey, P.",
+                 "Marçais, B.", "Schiffer-Forsyth, K.", "Stoeckel, S.", "Halkett, F."],
+        date="2026-12-15",
+        venue="Peer Community Journal",
+        volume="6",
+        pages="e144",
+        doi="10.24072/pcjournal.865",
+        url="",
+        pdf="",
+        summary_en="Using more than 2,000 poplar rust samples collected across France over 30 years, we found "
+                   "several genetically distinct asexual lineages living alongside the sexual population. One "
+                   "dominant lineage has persisted for more than 30 years, and asexual lineages are more common "
+                   "in southern France, where winters are milder.",
+    ),
+
     dict(
         slug="2026-fungal-mitochondrial-genomes",
         type="article",
