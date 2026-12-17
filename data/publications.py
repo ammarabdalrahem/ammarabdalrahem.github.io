@@ -30,7 +30,6 @@ PUBLICATIONS = [
         pages="e144",
         doi="10.24072/pcjournal.865",
         url="https://doi.org/10.24072/pcjournal.865",
-        pdf="https://peercommunityjournal.org/item/10.24072/pcjournal.865.pdf",
         summary_en="Using more than 2,000 poplar rust samples collected across France over 30 years, we found "
                    "several genetically distinct asexual lineages living alongside the sexual population. One "
                    "dominant lineage has persisted for more than 30 years, and asexual lineages are more common "
