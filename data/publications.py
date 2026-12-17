@@ -29,8 +29,8 @@ PUBLICATIONS = [
         volume="6",
         pages="e144",
         doi="10.24072/pcjournal.865",
-        url="",
-        pdf="",
+        url="https://doi.org/10.24072/pcjournal.865",
+        pdf="https://peercommunityjournal.org/item/10.24072/pcjournal.865.pdf",
         summary_en="Using more than 2,000 poplar rust samples collected across France over 30 years, we found "
                    "several genetically distinct asexual lineages living alongside the sexual population. One "
                    "dominant lineage has persisted for more than 30 years, and asexual lineages are more common "
@@ -106,24 +106,6 @@ PUBLICATIONS = [
         summary_en="Rules for reusing public sequence data are two decades old. Together with a consortium of "
                    "167 microbiome scientists, this paper proposes a roadmap for fair data reuse, including a "
                    "Data Reuse Information (DRI) tag for public sequence data.",
-    ),
-
-    dict(
-        slug="2025-asexual-lineages-coexistence",
-        type="preprint",
-        title="Long-lasting coexistence of multiple asexual lineages alongside their sexual counterparts "
-              "in a fungal plant pathogen",
-        authors=["Abdalrahem, A.", "Andrieux, A.", "Becheler, R.", "Duplessis, S.", "Frey, P.",
-                 "Marçais, B.", "Schiffer-Forsyth, K.", "Stoeckel, S.", "Halkett, F."],
-        date="2025-03",
-        venue="bioRxiv",
-        volume="",
-        pages="",
-        doi="10.1101/2025.03.28.645883",
-        url="",
-        pdf="",
-        summary_en="In the poplar rust fungus, several asexual lineages persist for a long time next to the "
-                   "sexual population.",
     ),
 
 ]
